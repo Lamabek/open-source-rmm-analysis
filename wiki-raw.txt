@@ -1,0 +1,1174 @@
+Questa pagina serve a documentare il progetto di ricerca di un RMM aziendale.
+ <br>
+= Ricerca =
+
+Ci è stato commissionato di valutare un RMM  per sopperire alla mancanza di gestione centralizzata degli enpoint con account locale non a dominio senza agent installati, con enfasi sull'Open Source
+
+In questa sezione andremo quindi a elencare i prodotti disponibili per questo ruolo, valutarli ed elencarne eventuali problemi.
+
+<br>
+
+==Vulnerabilità Critiche Rilevate==
+
+=== SOAR/Remediation ===
+
+https://www.nis-2-directive.com/NIS_2_Directive_Article_21.html
+
+La NIS2 richiede di avere procedure per gestire e risolvere rapidamente gli incidenti. Anche se al momento ci sono solo allarmi via email, è necessario creare e implementare playbook operativi e possibilmente un SOAR per automatizzare la remediation e reagire subito agli attacchi.
+
+
+===NPM===
+https://about.gitlab.com/blog/gitlab-discovers-widespread-npm-supply-chain-attack/
+
+https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem
+
+*CVE-2025-9118 PATH traversal , multitenant per dataform , privilege escalation, c2 deploy e spoofing
+
+*SEPT23/25 - Widespread supply chain attack, worm infostealer (session token,PAT,2FA) impatto CI/CD. preinstall/posinstall e CI control privilege escalation e execution.
+
+*NOV24/25 - (description: "Sha1-Hulud: The Second Coming.") worm , preinstall from c2, steal token, credentials, sessions key , cloud key , npm keys, github token data exfiltration or overwrite user files. CIA compromessa completamente.
+
+
+===Eslint/Prettier===
+https://www.cvedetails.com/cve/CVE-2025-54313/
+*CVE-2025-54313 npm eslint-config-prettier
+*Versioni 8.10.1, 9.1.1, 10.1.6 e 10.1.7 (Compromessi a cascata anche eslint-pluginprettier 4.2.2 e 4.2.3, synckit 0.11.9 , pkgr/core 0.2.8 e postinstall)
+
+*preload a NPM install, aggiunta di node-gyp.dll. Remote code exec, CI e propagazione, gia dall installazione della dipendenza senza l'esecuzione. Compromissione della pipeline CI , esfiltrazione token npm , git PAT, ssh key , token CI/CD , var di ambiente. CIA compromessa completamente
+
+==Features Ricercate==
+
+*vulnerability assessment
+*patch management
+*script deployment
+*opensource
+*minor numero di dipendenze possibili
+*gratis o a costo contenuto
+*opensource
+*supporto per client windows
+*supporto per client linux
+*patch management
+*assistenza remota
+*UI unificata
+
+<br>
+<br>
+
+== Lista non esaustiva di software da valutare ==
+
+#<span>TacticalRMM</span>
+#<span>NetLockRMM</span>
+#<span style="text-decoration: line-through;"><span>Opsi</span></span> (scartato immediatamente per il listino prezzi troppo elevato)
+#<span>MeshCentral</span>
+#<span>OpenUEM</span>
+#<span style="text-decoration: line-through;" ><span>RPort</span></span>
+#<span style="text-decoration: line-through;"><span>Endpoint Central</span></span>
+#<span style="text-decoration: line-through;"><span>NinjaOne</span></span>
+
+<br>
+<br>
+
+== Comparison approssimato dei prodotti ==
+{| class="wikitable" border="1" cellspacing="1" cellpadding="1"
+|- 
+! Feature
+! TacticalRMM
+! NetLockRMM
+! OpenUEM
+! MeshCentral
+! RPort/Openport
+|- 
+| Gratis
+| style="background: #ffc;" | Parziale
+| style="background: #fc9;" | Limitato
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Open Source
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Compatibilità Linux
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Compatibilità Windows
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Patch Management
+| style="background: #cfc;" | Sì
+| style="background: #ffc;" | Parziale
+| style="background: #ffc;" | Parziale
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+|- 
+| Remote Control
+| style="background: #ffc;" | Parziale
+| style="background: #cfc;" | Sì
+| style="background: #ffc;" | Parziale
+| style="background: #ffc;" | Parziale
+| style="background: #cfc;" | Sì
+|- 
+| Remote Execute
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+| style="background: #ffc;" | Parziale
+| style="background: #cfc;" | Sì
+|- 
+| Vulnerability Assessment
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+|- 
+| Granularità degli update
+| style="background: #cfc;" | Sì
+| style="background: #ffc;" | Parziale
+| style="background: #cfc;" | Sì
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+|- 
+| Estendibilità
+| style="background: #ccf;" | Ambiguo
+| style="background: #fc9;" | Limitato
+| style="background: #fcc;" | No
+| style="background: #cfc;" | Sì
+| style="background: #fcc;" | No
+|- 
+| Gestione Utenti e Ruoli client
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+| style="background: #cfc;" | Sì
+| style="background: #fcc;" | No
+| style="background: #ccf;" | Ambiguo
+|}
+
+<br>
+<br>
+
+== Software valutati==
+<br>
+=== TacticalRMM ===
+
+Tactical è un RMM open source e parzialmente gratuito, molto popolare tra gli RMM open source
+
+TacticalRMM è una piattaforma RMM open-source matura e molto diffusa, pensata per fornire una gestione centralizzata e automatizzata dei sistemi attraverso un agent multipiattaforma. Offre un set di funzionalità ricercate, come monitoraggio, automazione, gestione delle patch Windows ed esecuzione remota di script, con una interfaccia moderna. 
+Sul piano operativo, TacticalRMM garantisce una notevole flessibilità, soprattutto grazie alla possibilità di integrarsi con strumenti esterni come MeshCentral per il remote control e con repository community per ampliare le automazioni. Tuttavia, questa stessa modularità introduce complessità: il sistema richiede numerose dipendenze, un’infrastruttura Linux ben gestita e integrazioni aggiuntive per coprire funzioni essenziali, soprattutto in ambiente Windows.
+
+Nel complesso, TacticalRMM rappresenta una soluzione potente e conveniente, adatta a realtà tecnicamente competenti che necessitano di un RMM personalizzabile e aperto, ma meno indicata per chi ricerca un prodotto “plug and play” con dipendenze ridotte e copertura nativa completa. 
+
+==== Descrizione ====
+*'''Categoria''': Remote Monitoring & Management
+*'''Funzione''' '''principale''': monitoraggio e gestione remota da una singola console centralizzata tramite l'agent installato a kernel level su i client
+*'''Funzionalità''' '''chiave''':
+**Remote desktop
+**Remote execution
+**Monitoraggio salute e status dei client
+**Automazione di task scheduled
+**Windows patch management
+**Deployable tramite docker
+**Event log viewer
+*'''Piattaforme''' '''suportate''' (agent): Windows, Linux, MacOS
+*'''Licenza''': open-source con costi per gli agent linux, ma necessaria l'approvazione di AmidaWare LLC
+
+==== Rischi e Limitazioni ====
+*Il supporto Windows non è nativo di Tactical, e richiede l'integrazione di MeshCentral e chocolatey per remote software installation
+*Il supporto linux va implementato con systemd o ansible
+*Alto numero di dipendenze
+*⚠️Contiene npm, gestore di pacchetti per Node.js, è recentemente risultato oggetto di gravi attacchi di supply‑chain (es. la campagna Shai‑Hulud, compromissione di pacchetti diffusi come chalk, debug ecc.), con inserimento di malware e backdoor; perciò ne sconsigliamo l’uso in produzione senza robuste misure di mitigazione
+
+====Tabella Riassuntiva delle Feature di TacticalRMM====
+{| border="1" cellspacing="1" cellpadding="1"
+|- 
+! Feature !! Support !! Source
+|- 
+| Gratis (Free) || Sì (parzialmente) || https://docs.tacticalrmm.com/code_signing/  https://docs.tacticalrmm.com/sponsor/#sponsor-with-stripe-or-paypal
+|- 
+| Open Source || Sì (MIT) || https://docs.tacticalrmm.com/license/
+|- 
+| Compatibility Linux || Sì (agent supported a pagamento) || https://docs.tacticalrmm.com/#linux-agent-versions-supported
+|- 
+| Compatibility Windows || Sì || https://docs.tacticalrmm.com/#windows-agent-versions-supported
+|- 
+| Patch Management || Sì (Windows patch management) || https://docs.tacticalrmm.com/functions/automation_policies/
+|- 
+| Remote Control (desktop / shell / file) || Integrabile con Mesh || https://docs.tacticalrmm.com/mesh_integration/
+|- 
+| Remote Execute (scripts/commands) || Yes || https://docs.tacticalrmm.com/functions/scripting/
+|- 
+| Vulnerability Assessment || No || non presente nella doc
+|- 
+| Granularity of Updates || Sì || https://docs.tacticalrmm.com/howitallworks/#windows-update-management
+|- 
+| Integration of Plugins || Community scripts, essendo basato su MeshCentral potrebbe ereditare la sua estendibilità || https://docs.tacticalrmm.com/functions/scripting/#community-scripts
+|- 
+| Server Dependencies / Supported OS || Linux (Ubuntu/Debian recommended) + MeshCentral integration || https://github.com/amidaware/tacticalrmm https://docs.tacticalrmm.com/howitallworks/
+|- 
+| Gestione Ruoli e Permessi client || No || non presente nella doc
+|}
+
+<br>
+
+=== NetLockRMM ===
+
+Netlock è un RMM open source e parzialmente gratuito, il progetto è attualmente in crescita
+
+'''I LINK ALLA DOCUMENTAZIONE POTREBBERO PERTANTO ESSERE ERRATI, SE SOGGETTI A CAMBIAMENTI DA PARTE DEL VENDOR'''
+
+NetLock RMM è una soluzione di gestione e monitoraggio remoto orientata alla semplicità operativa e alla centralizzazione delle attività IT. Il sistema punta a fornire un ambiente unificato per controllo remoto, gestione degli asset e distribuzione software. Si presenta come un RMM strutturato, più vicino ai prodotti commerciali tradizionali che agli strumenti open-source modulari. La dipendenza dal vendor può ridurre la trasparenza su alcune componenti interne, mentre la possibilità di estendere o modificare il sistema risulta più limitata. Inoltre, in contesti che richiedono automazioni avanzate o integrazioni su misura, la struttura più chiusa può rappresentare un vincolo. NetLock RMM offre un approccio più integrato rispetto ad altre alternative open-source, con funzionalità native per il remote control, la raccolta di metriche, la gestione delle patch e la supervisione degli endpoint, limitando la necessità di componenti esterni.
+
+==== Descrizione ====
+*'''Categoria''': Remote Monitoring & Management
+*'''Funzione principale''': monitoraggio e gestione remota da una singola console centralizzata tramite l'agent installato a kernel level su i client
+*'''Funzionalità chiave''': 
+**Remote desktop
+**Remote execution
+**Monitoraggio salute e status dei client
+**Patching automanitco di Windows tramite MS Update o rilascio pacchetti MSI/EXE
+**Deploy ottimizzato tramite docker
+
+*'''Piattaforme supportate''': Windows, Linux
+*'''Licenza''': open-source previa registrazione nel portale di Netlock per ottenere la open source membership
+
+==== Rischi e Limitazioni ====
+* Solamente due ontributori
+
+==== Tabella Riassuntiva delle Feature di NetlockRMM ====
+{| border="1" cellspacing="1" cellpadding="1"
+|- 
+! Feature !! Support !! Source
+|- 
+| Gratis (Free tier) || Parziale || https://netlockrmm.com/pricing.html
+|- 
+| Open Source || Sì || Sostituire con link agiornato
+|- 
+| Compatibility Linux || Sì (agent supports Linux) || https://docs.netlockrmm.com/en/supported-os#agent-platforms
+|- 
+| Compatibility Windows || Sì || https://docs.netlockrmm.com/en/supported-os#agent-platforms
+|- 
+| Patch Management || Ambiguo, probabilmente assente || La documentazione non menziona un sistema di patch management completo
+|- 
+| Remote Control (desktop / shell / file) || Sì (no Linux screen control) || https://docs.netlockrmm.com/en/web-console/remote-screen-control
+|- 
+| Remote Execute (scripts/commands) || Sì || https://docs.netlockrmm.com/en/web-console/scripts
+|- 
+| Vulnerability Assessment || No || non presente nella doc
+|- 
+| Granularity of Updates || No || non trovo nella documentazione parti chiare o che implicano il tipo di granularità che cerchiamo, solo limitare la concorrenza degli update
+|- 
+| Integration of Plugins || Parziale (community script e SDK/Plugin System menzionato) || https://docs.netlockrmm.com/en/web-console/scripts#community-scripts
+|- 
+| Server Dependencies / Supported OS || Linux/Docker (Fedora/RHEL recommended) etc. || https://docs.netlockrmm.com/en/basic-server-installation
+|- 
+| Gestione Ruoli e Permessi client || No || non presente nella doc
+|}
+
+<br>
+
+=== OpenUEM ===
+
+OpenUEM è un software open-source per la gestione unificata dei dispositivi aziendali da un’unica piattaforma.
+
+OpenUEM è una piattaforma di Unified Endpoint Management progettata per offrire una gestione centralizzata di dispositivi eterogenei, includendo workstation Windows, Linux, macOS, dispositivi mobili, tutto da un’unica console.
+Il suo principale punto di forza è la capacità di unificare politiche di gestione su sistemi diversi. 
+
+==== Descrizione ====
+*'''Categoria''': Unified Endpoint Management
+*'''Funzione principale''': gestione centralizzata degli endpoint,inventario hardware e software, distribuzione software/patch, assistenza remota, monitoraggio aggiornamenti, gestione utenti e configurazioni.
+*'''Funzionalità chiave''':
+**Remote Desktop
+**Remote Execution
+**Gestione ruoli per profili (simili a gruppi di AD) sulle quali applica GPO o configurazioni
+**Supporto Multi-Tenant
+**Task Automation tramite GPO interne
+**Monitoraggio salute e status dei client
+**Distribuzione software su endpoint
+
+*'''Piattaforme supportate''' (agent): Windows , Linux, MacOS
+*'''Licenza''': open-source
+
+==== Rischi e Limitazioni ====
+*Il supporto patching non è nativo di OpenUEM, e richiede l'integrazione di Winget/Flatpak/HomeBrew da insstallare sui client preventivamente
+*Il supporto di remote desktop non è nativo di OpenUEM, e richiede l'integrazione di VNC/RDP/RustDesk
+*Permette il remote access via VNC/RDP solo se sul client è loggato un utente
+*[https://github.com/open-uem/openuem-agent/commits/main/ Mantenuta da un singolo developer]
+
+====Tabella Riassuntiva delle Feature di OpenUEM====
+{| border="1" cellspacing="1" cellpadding="1"
+|- 
+! Feature !! Support / Dettagli !! Source
+|- 
+| Gratis (Free) || Sì || https://openuem.eu/docs/intro/
+|- 
+| Open Source || Sì || https://github.com/open-uem
+|- 
+| Compatibility Linux || Sì || https://openuem.eu/docs/Introduction/features
+|- 
+| Compatibility Windows || Sì || https://openuem.eu/docs/Installation/Agent/windows/ ; https://openuem.eu/docs/Installation/Server/windows/
+|- 
+| Compatibility macOS || Sì || https://openuem.eu/docs/Introduction/features
+|- 
+| Patch Management || Sì || https://openuem.eu/docs/Introduction/features
+|- 
+| Remote Control (desktop / shell / file) || Sì via VNC, RDP, RustDesk e SFTP || https://openuem.eu/docs/Introduction/features ; https://openuem.eu/docs/Console/computers/
+|- 
+| Remote Execute (scripts/commands) || Sì || https://openuem.eu/docs/Introduction/features
+|- 
+| Vulnerability Assessment || No ||
+non presente nella doc
+|- 
+| Granularity of Updates || Sì || https://openuem.eu/docs/Introduction/features
+|- 
+| Integration of Plugins || No || https://openuem.eu/docs/Introduction/features
+|- 
+| Server Dependencies / Supported OS || Server installabile su Linux (diverse distro), Windows o ambiente Docker; supporta modalità “monolitica” o distribuita || https://openuem.eu/docs/Installation/Server/linux/ ; https://openuem.eu/docs/Installation/Server/windows/
+|- 
+| Gestione Utenti e Ruoli (RBAC console) || Sì || https://openuem.eu/docs/Introduction/features
+|}
+
+<br>
+
+===MeshCentral===
+
+MeshCentral è una piattaforma open-source per il controllo remoto di PC e server via web.
+
+MeshCentral è una piattaforma open-source per la gestione remota dei dispositivi, progettata per offrire accesso a desktop, terminale e file system da una singola console web. Supporta più sistemi operativi, tra cui Windows, Linux e macOS, e consente il controllo remoto di più endpoint in ambienti multi-utente con permessi differenziati. Il progetto è stato discontinuato dal producer originale ma. Inoltre, la piattaforma non dispone di plugin ufficiali o API documentate per integrazione con strumenti esterni, limitando le possibilità di estensione senza interventi personalizzati. 
+
+==== Descrizione ====
+*'''Categoria''': Remote Management Tool con alcune funzioni di Monitoring
+*'''Funzione principale''': gestione e controllo dei computer e dispositivi attraverso un server centralizzato, con supporto multipiattaforma
+*'''Funzionalità chiave''':
+**Remote Desktop
+**Remote Execute
+**Multi-Tenant
+**Possibilità di integrare plugin custom o della community
+*'''Piattaforme supportate''' (agent): Windows , Linux
+*'''Licenza''': community open-source
+
+==== Rischi e Limitazioni ====
+*Discontinuato da Intel, supporttato esclusivamente della cumminity
+*Documentazione scarsa
+*Non offre patch management o automazione di software deployement nativamente, che devono essere integrate con chocolatey o ansible
+*Attività di monitoring molto limitata
+*Molte funzionalità, come l'esecuzione di script, richiedono l'utilizzo di plugin esterni
+*Numero elevato di contributors
+*⚠️Contiene npm, gestore di pacchetti per Node.js, è recentemente risultato oggetto di gravi attacchi di supply‑chain (es. la campagna Shai‑Hulud, compromissione di pacchetti diffusi come chalk, debug ecc.), con inserimento di malware e backdoor; perciò ne sconsigliamo l’uso in produzione senza robuste misure di mitigazione
+
+====Tabella Riassuntiva delle Feature di MeshCentral====
+{| border="1" cellspacing="1" cellpadding="1"
+|- 
+! Feature !! Support !! Source
+|- 
+| Gratis (Free tier) || Sì || https://github.com/Ylianst/MeshCentral
+|- 
+| Open Source || Sì || https://github.com/Ylianst/MeshCentral
+|- 
+| Compatibility Linux || Sì || https://ylianst.github.io/MeshCentral/meshcentral/#introduction
+|- 
+| Compatibility Windows || Sì || https://ylianst.github.io/MeshCentral/meshcentral/#introduction
+|- 
+| Patch Management || No || non presente nella doc
+|- 
+| Remote Control (desktop / shell / file) || Parziale || https://ylianst.github.io/MeshCentral/meshcentral/#desktop-control
+|- 
+| Remote Execute (scripts/commands) || Sì || https://ylianst.github.io/MeshCentral/meshcentral/devicetabs/#terminal
+|- 
+| Vulnerability Assessment || No || non presente nella doc
+|- 
+| Granularity of Updates || No || non presente nella doc
+|- 
+| Integration of Plugins || Sì || https://ylianst.github.io/MeshCentral/meshcentral/plugins/
+|- 
+| Server Dependencies / Supported OS || Sì, Node.js su Linux/Windows/macOS; supporto Docker || source
+|- 
+| Gestione Ruoli e Permessi client || No || non presente nella doc
+|}
+
+<br>
+
+=== RPort/OpenRPort ===
+
+RPort è un software discontunuato orientato al controllo remoto di macchine.
+Il progetto della community di portare avanti RPort creando il fork OpenRPort sembra abbandonato a sua volta.
+
+Da escludere dalla valutazione finale
+{| class="wikitable" border="1" cellpadding="1" cellspacing="1" 
+|-
+| Discontinuato dal produttore
+|style="background: #fcc;" | Sì
+|-
+| Fork abbandonato
+|style="background: #fcc;" | Sì
+|-
+| Documentazione limitata
+|style="background: #fcc;" | Sì
+|}
+
+==== Descrizione ====
+*'''Categoria''': 
+*'''Funzione principale''': 
+*'''Funzionalità chiave''':
+*'''Piattaforme supportate''' (agent): Windows , Linux
+*'''Licenza''': community open-source
+==== Rischi e Limitazioni ====
+*Discontinuato, supporttato esclusivamente della cumminity e conseguente migrazione sul progetto OpenRport
+*L'ultima release ufficiale del progetto alternativo OpenRPort risale a Nov/2023
+*Documentazione ambigua e scarna per OpenRPort
+
+{| border="1" cellspacing="1" cellpadding="1"
+|- 
+! Feature !! Support !! Source
+|- 
+| Gratis (Free tier) || Sì, solo openport || https://github.com/openrport/openrport
+|- 
+| Open Source || Sì, solo openport || https://github.com/openrport/openrport
+|- 
+| Compatibility Linux || Sì (x64 only) || https://github.com/ntv-one/rport
+|- 
+| Compatibility Windows || Sì || https://kb.rport.io/what-is-rport/features-and-benefits-of-rport/full-feature-list
+|- 
+| Patch Management || no || non presente nella doc
+|- 
+| Remote Control (desktop / shell / file) || Sì, SSH VNC Reverse Proxy || https://kb.rport.io/what-is-rport/features-and-benefits-of-rport/full-feature-list
+|- 
+| Remote Execute (scripts/commands) || Sì, cmd pshell, shebang python perl || https://kb.rport.io/what-is-rport/features-and-benefits-of-rport/full-feature-list
+|- 
+| Vulnerability Assessment || no || non presente nella doc
+|- 
+| Granularity of Updates || no || non presente nella doc
+|- 
+| Integration of Plugins || no || non presente nella doc
+|- 
+| Server Dependencies / Supported OS || docker go , frontend JS/VUW&nbsp; || https://github.com/orgs/openrport/repositories, https://github.com/ntv-one/rport
+|- 
+| Gestione Ruoli e Permessi client || Ambiguo, da verificare specifica solo " The server has a built-in user management "&nbsp; || https://kb.rport.io/what-is-rport/features-and-benefits-of-rport/full-feature-list
+|}
+
+<br>
+
+===Opsi===
+
+Escluso dalla ricerca come da istruzioni
+
+{| class="wikitable" border="1" cellpadding="1" cellspacing="1" 
+|-
+| Open Source
+|style="background: #cfc;" | Sì
+|-
+| Gratis
+|style="background: #fcc;" | Molto Limitato
+|}
+
+Il piano di acquisto per la verione enterprise supera il budget previsto.
+Ha una versione free community ma molto limitata nei componenti e non ben chiare nalla documentazione
+
+<br>
+===EndpointCentral===
+
+Escluso dalla ricerca come da istruzioni
+{| class="wikitable" border="1" cellpadding="1" cellspacing="1" 
+|-
+| Open Source
+|style="background: #fcc;" | No
+|-
+| Gratis
+|style="background: #fcc;" | No
+|}
+
+Alcuni piani di pagamento sembrano però essere sotto ai 5€ mensili per dispositivo (piano da 250 dispositivi è <3€/mese o <4500€ annuali)
+https://www.manageengine.com/products/desktop-central/pricing.html
+
+<br>
+===NinjaOne===
+
+Escluso dalla ricerca come da istruzioni
+{| class="wikitable" border="1" cellpadding="1" cellspacing="1" 
+|-
+| Open Source
+|style="background: #fcc;" | No
+|-
+| Gratis
+|style="background: #fcc;" | No
+|}
+
+Piani di acquisto non verificabili sul sito senza appuntamento
+https://www.ninjaone.com/pricingh-dev/
+<br>
+
+= Conclusioni =
+
+Vista l'inadeguatezza di molti dei prodotti presi in considerazione dalla ricerca rispetto alle linee guida i seguenti software sono stati scartati, quali:
+*'''RPort/Openport''': il progetto manca di supporto si dai dalla community, che dagli sviluppatori stessi
+*'''OpenUEM''': per quanto interessante, il progetto è gestito da una singola persona e quindi reputato non adatto per uso aziendale
+*'''MeshCentral''': il pacchetto MeshCentral è parte integrante di TacticalRMM, prenderlo in considerazione da solo sarebbe uno spreco di risorse.
+*'''Opsi''': il piano gratuito è troppo limitato e quelli a pagamento sono troppo costosi
+*'''EndpointCentral''': escluso dalla ricerca come da istruzioni, buona opzipne se si opterà per un opzione a pagamento
+*'''NinjaOne''': escluso dalla ricerca come da istruzioni, piani di acquisto personalizzati e quindi non anazlizzabili da noi, sembra avere una buona reputazione dul mercato dei prodoti commerciali.
+Gli unici candidati che entrano nella fase di testing sono '''TacticalRMM''' e '''NetlockRMM'''
+
+{| class="wikitable" border="1" cellspacing="1" cellpadding="1"
+|- 
+! Feature
+! TacticalRMM
+! NetLockRMM
+|- 
+| Gratis
+| style="background: #ffc;" | Parziale
+| style="background: #fc9;" | Limitato
+|- 
+| Open Source
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Compatibilità Linux
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Compatibilità Windows
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Patch Management
+| style="background: #cfc;" | Sì
+| style="background: #ffc;" | Parziale
+|- 
+| Remote Control
+| style="background: #ffc;" | Parziale
+| style="background: #cfc;" | Sì
+|- 
+| Remote Execute
+| style="background: #cfc;" | Sì
+| style="background: #cfc;" | Sì
+|- 
+| Vulnerability Assessment
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+|- 
+| Granularità degli update
+| style="background: #cfc;" | Sì
+| style="background: #ffc;" | Parziale
+|- 
+| Estendibilità
+| style="background: #ccf;" | Ambiguo*
+| style="background: #fc9;" | Limitato
+|- 
+| Gestione Utenti e Ruoli client
+| style="background: #fcc;" | No
+| style="background: #fcc;" | No
+|}
+<nowiki>*</nowiki>essendo basato su MeshCentral c'è la possibilità che le proprietà di estendibilità di Tactical non si limitino ai community script, definite con <span style="background-color: rgb(255, 255, 205); border:1px solid #aaa; padding:2px 4px;">Parziale</span>, ma che si possano implementare anche i plugin della community di MeshCentral
+
+= Testing =
+
+In questa fase abbiamo eseguito l’installazione e il collaudo dei RMM selezionati, inclusa la distribuzione dell’agent sui dispositivi. L’obiettivo è stato verificare la configurazione iniziale e testare le funzionalità di gestione remota, riportando problemi rilevati e soluzioni da noi applicate.
+
+
+== Test TacticalRMM ==
+
+Al momento della stilatura della wiki, il sito di TacticalRMM stesso sconsiglia l'installazione via Docker in quanto al momento non supportata ufficialmente, e per tanto non raccomandata per la produzione
+https://docs.tacticalrmm.com/install_docker/
+L'installazione via docker passerà quindi in secondo piano a meno che non ci siano update da parte di fonti ufficiali.
+
+
+
+=== Installazione Server ===
+
+==== Ubuntu 24.x.x ====
+Dopo aver seguito i primi passi dell'installazione seguendo la documentazione ufficiale, abbiamo subito riscontrato una incompatibilità tra i requisiti del software (richiesto Ubuntu 22.04) e la VM disponibile (Ubuntu 24)
+
+[[image:Cfajpdd.png|593x81px]]
+
+Su esplicita richiesta abbiamo alterato il file <code>/etc/os-release</code> forzando il packet manager ad installare l'RMM come se fosse compatibile. 
+
+Il tentativo di aggirare i requisiti si è rilevato inefficace per via dell'incompatibilità dei seguenti pacchetti:
+
+*libicu70 (non più supportato in 24.04 poiché usa una nuova ICU (libicu74+))
+*libldap-2.5-0 (non più supportato e sostituito da libldap-2.6)
+*libpq5 (il pacchetto risulta obsoleto e deve essere compatibile con l'OS in uso)
+*postgresql-15 (i pacchetti potrebbero risultare incompatibili e generare errori di dipendenze per <code>APT/DNF/Repo mismatch</code>)
+
+
+<div style="background:#fcc; padding:0.75rem; margin-top:0.5rem; border-radius:6px;">'''⚠️ Problemi derivanti dalla modifica del file /etc/os-release'''
+
+La forzatura di <tt>/etc/os-release</tt> può causare problemi a livello di macchina, indipendentemente dai pacchetti installati:
+
+* '''Repository errati:''' package manager (<tt>apt</tt>, <tt>dnf</tt>) possono scaricare pacchetti incompatibili o bloccare aggiornamenti.
+* '''Aggiornamenti di sicurezza mancati:''' il sistema potrebbe non ricevere patch corrette per l’OS reale.
+* '''Servizi non avviabili:''' <tt>systemd</tt> e altri servizi critici possono fallire o crashare.
+* '''Problemi kernel/moduli hardware:''' moduli o driver potrebbero non essere compatibili.
+* '''Tool e monitoraggio falsati:''' <tt>uname</tt>, <tt>lsb_release</tt>, agenti RMM o backup possono segnalare informazioni errate.
+* '''Log e audit incoerenti:''' più difficile diagnosticare problemi reali.
+* '''Supporto compromesso:''' la macchina non è più ufficialmente supportata; aggiornamenti automatici possono fallire.
+</div>
+
+==== Ubuntu 22.x.x ====
+
+<span style="background-color: rgb(255, 255, 25);" >'''PER UN INSTALLAZIONE DI MASSA PIÙ CONVENIENTE CONSULARE LA SEZIONE DELLE FEATURES'''</span>
+
+Procedendo con l'installazione come da documentazione su una versione supportata di linux, '''Ubuntu 22.04.3 LTS''' , l'installazione ha avuto successo e l'interfaccia web dell'RMM è accessibile via Browser.
+
+L'installazione richiede di creare un utenza tactical abilitata all'uso di sudo con la quale avviare lo script di installazione.
+
+Seguendo i passi dell'installazione vengono richiesti tre sotto domini separati:
+* <code>api.test-tacticalrmm-u22.netserv.it</code>
+* <code>rmm.test-tacticalrmm-u22.netserv.it</code>
+* <code>mesh.test-tacticalrmm-u22.netserv.it</code>
+Inoltre viene richiesta l'aggiunta di un record TXT specifico sul DNS.
+
+=== Installazione Agent ===
+
+Come riportato dalla documentazione l'installazione dell agent può avvenie in tre modi:
+* via powershell
+* via manuale
+* via dynamically generated exe
+Per iniziare abbiamo optato per la terza opzione in quanto si tratta solamente di compilare dati in un poppup per poi cliccare un pulsante che manda in download l'eseguibile da trasferire all'agent
+
+==== Windows ====
+Eseguendo il file come amministratore, terminata l'installazione ed eseguito un reboot della macchina, il client compare tra i client disponibli.
+
+Per ora feature di base sembrano funzionare:
+*heartbeat in un tempo decente
+* remote desktop
+
+* remote shell
+* patching (da testare di più)
+
+==== Linux ====
+
+L'installazione dell'agent su linux richiede il Code Signing ed è quindi '''inaccessibile''' previo pagamento
+
+Il tentativo di usare una repo di terze parti (visitabile a https://github.com/netvolt/LinuxRMM-Script) come richiesto, si è rivelato inefficace.
+
+Dopo aver seguito gli step di installazione come da istruzioni siamo riusci ti ad installare l'agent sulla macchina linux.
+
+Normalmente, quando tactical viene installato su un client, l'agent lo registra anche automaticamente su MeshCentral. 
+Tuttavia, il metodo proposto nella repository richiede la creazione manuale di client su MeshCentral.
+L’inserimento forzato di Tactical viene effettuato mescolando in uno script che usa che usa piu componenti tra i quali anche chiavi generate da Tactical per registrarsi i pc Windows, in particolare lo step 5 dell'installazione seguendo la repo
+<blockquote style="border-left: 5px solid #ccc; padding-left: 20px; font-weight: normal;">Authentification key given by dashboard by going to dashboard &gt; Agents &gt; Install agent (Windows) &gt; Select manual and show Copy ONLY the key after --auth</blockquote>
+Il client compare tra quelli disponibili, ma ogni tentativo di raggiungerlo risulta in un caricamento che raggiunge il timeout e ritorna un errore <code>400: Bad Request</code>
+[[image:FsbJRSI.png|1339x260px]]<br>
+
+Qui possiamo vedere:
+#La macchina viene configurata correttamente come Linux
+#L'ultimo contatto con l'RMM risale al momento dell'installazione
+#Il tentativo di contattarla risulta in un 400: Bad request
+
+== Test NetLockRMM ==
+
+=== Installazione Server===
+
+I test di installazione sono stati svolti su una macchina virtuale Ubuntu 24.04.3 LTS (Noble Numbat)
+
+Come primo approccio abbiamo optato per Docker, vista l'impossibilità di raggiungere la guida all installazione dalla guida ufficiale di netlock
+
+(link alla guida poi trovata, ufficiale ma non raggiungibile: https://docs.netlockrmm.com/en/basic-server-installation)
+
+Per iniziare abbiamo creato la struttura iniziale seguendo la guida ufficiale dell'installazione docker (https://docs.netlockrmm.com/en/server-installation-docker) e successivamente compilato i file <code>.json</code> e <code>.yml</code> come da guida, prima di apportare alcune modifiche
+
+====Struttura semplificata====
+<pre>
+/opt/netlock
+├── certificates
+├── compose.yml
+├── server
+│   ├── appsettings.json
+│   └── letsencrypt
+└── web_console
+    ├── appsettings.json
+    └── letsencrypt
+</pre>
+la struttura verra poi arricchita dopo il primo compose dei container
+
+==== Modifiche Effettuate ====
+*cambiamento di tutti i path che riportavano <code>/home</code> invece di <code>/opt</code>
+*momentanea rimozione della sezione di '''traefik''' nel file <code>compose.yml</code>
+*creazione di un certificato self-signed nella cartella <code>/opt/netlock/certificates</code>
+*personalizzazione di alcuni parametri quali:
+**API key nei file <code>appsettings.json</code>
+**correzione del nome del certificato nei file <code>appsettings.json</code>
+**scelta della password di root per MySQL e nome del db nel file <code>compose.yml</code>
+**correzione delle credenziali di MySQL nel file <code>server/appsettings.json</code>
+**correzione del campo <code>PublicOverrideUrl</code> nel file <code>web_console/appsettings.json</code>
+Dopo aver confermato la connessione al server si può passare all'installazione dell agent.
+Qui la guida ufficiale (https://docs.netlockrmm.com/en/agent-installation) risulta alquanto scarna, incompleta o errata e con nessuna risoluzione dei problemi.
+
+Seguendo il processo di installazione (https://docs.netlockrmm.com/en/agent-installation#installation) fino al punto 11, otteniamo il file di configurazioe <code>server_config.json</code>
+
+Dal punto 12 in poi la guida riporta informazioni errate o ambigue e il processo grazie al quale abbiamo ottenuto l'installer dell'agent è diverso.
+
+La guida riporta di scaricare l'installer tramite il portale dei membri, il quale ha una sezione download. La sezione download riporta però ad una fuorviante pagina di download, che a sua volta riporta il video tutorial della configurazione.
+
+Nel video si vede l'utente scaricare l'installer dallo stesso pannello che abbiamo usato per creare la configurazione, tramite il tasto DOWNLOAD INSTALLER.
+A differenza del video il la risorsa viene si creata, ma non è raggiungibile/scaricabile dal browser.
+
+Gli installer vengono creati nella nel path <code>/opt/netlock/server/files/netlock/temp/</code>.
+Per esportare l'installer abbiamo usato <code>pscp.exe</code> dalla macchina di destinazione tramite il comando 
+
+<code>Path\al\file\pscp.exe [username]@[vm]:/opt/netlock/server/files/netlock/temp/[installer] Path\di\destinazione</code>
+
+'''''
+
+'''Problema riscontrato: '''<span style="text-decoration: line-through;" >Al momento della stilatura il processo di installazione sull agent non va a buon fine. L'errore sembra essee causato da un certificato per trust ssl/tls self signed.</span>
+<span style="text-decoration: line-through;" >Pur inserendo il certificato nei Trusted Root Certification Authorities l'installazione dell agent continua a interrompersi con lo stesso errore. Ipotizziamo sia sufficiente ottenere un certificato non self signed per risolvere l'errore</span>
+
+Usando un certificato ufficiale, fornitoci da Giorgio, il problema sembra essersi risolto e la connessione al server, con seguente download dell agent installer, va a buon fine.<br><br>
+
+<br>
+<div style="background:#fcc; padding:1rem; border-radius:8px;">
+
+====⚠️Gravi criticità riscontrata:====
+<div style="background:#fcc; padding:0.75rem; margin-top:0.5rem; border-radius:6px;">
+Anche dopo che l'installazione è andata a buon fine persistono dei gravi problemi di connessione tra i dispositivi.
+
+Il tempo di aggiornamento delle connessioni è estremamente lento (circa un ora), e non permette di visualizzare eventi importanti come la disconnessione di un device o addiriuttura il suo spegnimento.
+
+Dopo aver provato a disconnettere, spegnere, disinstallare l'agent sulla macchina target, questa continuava ad apparire online per ore, segnando come ultimo contatto col server il momento dell'installazione dell'agent.
+La macchina è apparsa offline dopo circa un ora dal suo spegnimento.)
+
+Purtroppo non vengono segnati eventi come la disconnessione e i diversi file di log non parlanti non aiutano l'individuazione del problema. 
+
+Nella settimana di testing, seppure il server non avesse client connessi, i diversi file di log hanno raggiunto quasi un giga di entry. È stato inoltre rilevato che l’installer dell’agent viene generato in un percorso diverso da quello previsto dal client per l’installazione. Abbiamo verificato anche un disallineamento tra le chiavi di accesso dell’agent e il database generato automaticamente dall’RMM, causando un grave problema di assenza dei servizi, in quanto l'unico contatto col client risale all installazione dell'agent.
+
+⚠️ Nei file del docker compose e appsettings.json sono presenti dati sensibili in chiaro quali:
+*password pfx
+*password root del MySQL DB
+*access_key e db_access_key nei log file e DB
+*api key
+
+</div>
+</div>
+
+
+=== Criticità rilevate nel testing ===
+
+Abbiamo eseguito ulteriori test e chiarire i motivi della decisione di scartare NetlockRMM
+
+Abbiamo prelevato tutti i dati che titeniamo potessero essere utili a chiarire il perchè del malfunzionamento delle connessioni, quali:
+* file di log del backend
+* file di log del frontend
+* da lato server, output del comando tcp dump filtrando esclusivamente le due macchina in questione
+* da lato client, file txt e pcapng generati con wireshark filtrando esclusivamente le due macchina in questione
+Per assicurarci che tutti i dati raccolti fossero in ordine quanto più possibile abbiamno eseguito le varie fasi nel seguente ordine:
+# rimozione del contenuto delle directory <code>/opt/netlock/server/logs/Logs/</code> e <code>/opt/netlock/web_console/logs/Logs/</code>
+# disinstallazione dell'agent precedente dal client
+# sul server, inizio della registrazione con <code>tcpdump</code>
+# sul client, inizio della registrazione con Wireshark
+# installazione pulita del nuovo agent
+# autorizzazione dell'agent una volta rilevato
+# tentativo di usare il comando per spegnere la macchina da remoto
+# tentativo di usare il remote screen control per pochi secondi
+# tentativo di eseguire il comando <code>dir</code> usando la shell remota
+# rimozione dell'autorizzazione dell'agent
+# disinstallazione dell'agent
+# termine delle registrazioni
+# dump dei log ed esportazione dei file generati da tcpdump/wireshark
+
+
+Il risultato, visitabile nella directory <code>/opt/netlock/</code>, di questa operazione ha generato i seguenti file:
+
+<pre>
+./netlock-dumps/                             [336.7 MB]
+├── linux_to_windows.txt                     [30.8  MB]
+├── server/                                  [1.00  MB]
+│   ├── debug.log                            [0.98  MB]
+│   ├── debug.txt                            [12.5  KB]
+│   └── error.log                            [1.4   KB]
+├── web_console/                             [1.31  MB]
+│   ├── debug.txt                            [1.29  MB]
+│   └── error.txt                            [15.9  KB]
+├── windows_to_linux.pcapng                  [186.3 MB]
+└── windows_to_linux.txt                     [117.4 MB]
+</pre>
+
+
+Analizzare i file di log non risulta facile, in quanto i file siano poco parlanti, e di grandi dimensioni.
+
+Si potrebbe comparare i file <code>linux_to_windows.txt</code> e <code>windows_to_linux.txt</code> per rilevare incongruenze tra le connessioni, ma non disponiamo di conoscenze e o strumenti adeguati per farlo.
+
+
+
+Da quello che abbiamo potuto constatare del file server/debug.log è possibile riconoscere alcuni degli eventi riportati sopra
+
+'''Tentativo di eseguire il comando reboot:'''
+
+La seguente immagine ricopre le linee dalla 525 alla 544
+
+[[image:kf49JfF.png|1545x363px]]
+
+Come si puo vedere nell'arco di tempo del secondo 28:
+#viene generato un log ricevuto dalla web_console, con immediatamente scritto dopo "Received message from client", il che è piuttosto ambiguo ma potrebbe essere semplicemente una scelta di parole poco ponderata
+#questa è l'unica volta che compare la parola chiave "reboot" nel file di log, il che fa pensare che queso sia il momento nel quale viene effettualto il tentativo
+#il messaggio "Client ID not found" è l'ultimo riscontro che abbiamo prima che la finestra di tempo finisca, ovviamente senza alcun riavvio del client
+
+
+'''Tentativo di avviare il remote control:'''
+
+La seguente immagine ricopre le linee dalla 900 alla 925
+
+[[image:Gca65Gy.png|1555x473px]]
+
+Come si puo vedere anche qui:
+#come prima è presente la parte ambigua
+#il comando che viene usato è remote control
+#L'esito è lo stesso
+Immediatamente dopo si puo vedere una sezione analoga, ma con valori differenti in due campi&nbsp;
+
+[[image:SPZnSfW.png|1787x706px]]
+Questo blocco viene poi ripetuto per 891 volte, nell arco di 3 secondi, dopo i quali troviamo un altro blocco che molto probabilmente indica il terminare della connessione
+
+
+'''Tentaivo di usare la remote shell:'''
+
+[[image:dwGy5YE.png|1777x508px]]
+
+Come nei casi precedenti troviamo:
+#l'entry ambigua di "Received message from client"
+#il comando usato
+#l'esito negativo
+#un campo aggiuntivo <code>powershell_code</code>; il cui valore corrisponde al comando dir in Base64
+
+[[image:JWkEhQA.png|464x215px]]
+
+'''Informazioni sensibili in chiaro nei log'''
+
+Oltre alle sezioni riportate dagli screenshot, ogni volta che viene stampata la entry <code>[debug][NetLock_RMM_Server.Modules.Helper.Get_Role_Status][role][L:151] Remote</code> (un totale di 10 volte), questa è seguita dal contenuto dell'intero file <code>appsettings.json</code>, che include, come gia riportato,
+*password root di mysql
+*password del pfx
+*api key dell utenza con la quale ci si registra
+tutte in chiaro
+
+[[image:TUgtZWg.png|928x898px]]
+
+
+
+Riportiamo inoltre che l'intera struttura che compone netlock ha permessi che sono almeno <code>[-rw-r--r--]</code> in ogni file o cartella. Ciò permette ad ogni utente di accedere o quantomeno visualizzare ogni dato sensibile contenuto nei file.
+Questo inconveniente dovrebbe essere aggirabile facilmente rendendo protetta anche solo la cartella <code>/opt/netlock</code>, sempre che cio non intacchi il corretto funzionamento.
+
+
+= Deploy =
+
+Dopo una fase di testing iniziale dei dei prodotti siamo giunti alla conclusione che l'unico cha passrà in fase di deploy è '''TacticalRMM'''.
+NetlockRMM presenta problemi gravi di funzionamento, al momento non risolvibili, che ci spingono ad orientare ulteriori sviluppi esclusivamente su TacticalRMM
+
+Questa sezione saraà quindi dedicata a descriovere e riportare la fa
+se di deploy, dove andremo a simulare più propriamente un ambiente di utilizzo vero.
+
+==Approccio==
+
+Per mettere in pratica i possibili utilizzi di TacticalRMM i prossimi passi, non necessariamente in ordine, sono quelli di:
+*ampiare il parco macchine introducendo più agent Windows
+*esplorare le diverse feature che operano su diversi client alla volta
+*introdurre agent su VLAN o reti esterne
+*vulnerability assesment
+*penetration testing
+*integrare script e plug in della community
+
+
+== Features Funzionanti ==
+
+
+=== Manage Deployments ===
+
+Questa funzionalità è volta a facilitare l'installazione dell'agent su più client. Normalmente l'eseguibile dovrebbe essere generato manualmente da un utente e trasferito di macchina in macchina per l'installazione.<br>TRMM ci permette però di generare un link che rimanda al download di un agent personalizzabile.
+
+[[image:gCWwHK3.png|915x461px]]<br>
+
+=== Remote Shell ===
+
+Una delle feature base di TRMM è quella chiamata "Send Command", che ci permette di eseguire a distanza tramite prompt o powershell, usando un utenza amministrativa di default, ma permettendoci di eseguire i comandi come Utente se richiesto.
+
+Da quello che abbiamo potuto anazlizzare su wireshark il traffico viaggia sulla porta 443, criptando tutto.[[image:pVWJWhi.png|1391x259px]]
+=== Patch Management ===
+
+<blockquote style="border-left: 5px solid #ccc; padding-left: 20px; font-weight: normal;">The current Tactical RMM Windows Update process is relatively simple atm. As of right now, it is in the top 3 big items to be reworked.</blockquote>
+Dai test effettuati non è ben chiaro come TRMM tratti questa funzione. La documentazione, per quanto scarna, riporta che la lista degli update (Windows Update Agent API: https://learn.microsoft.com/en-us/windows/win32/api/_wua/) viene consultata consultata ogni 8 ore, e in base alle policy applicate verifica se la patch è già installata o meno.
+
+Non effettua controlli per aggiornamenti facoltativi o Out-Of-Band Hotfix. Non sapiamo se per via dell'API o per via di come è stato programmato TRMM
+
+Purtroppo, come riportato dai dev, le funzionalità di patch managemenent sono relativamente semplici e devono essere reworkate. Gli stessi developer suggeriscono infatti di schedulare una policy che esegua gli update tramite riga di comando (https://woshub.com/pswindowsupdate-module/), invece del sistema di patching nativo. Tuttavia, usando pswindowsupdate come suggerito, si andrà a perdere la comodità di eseguire gli update dalla GUI di TRMM, e sarà necessario creare script dediacti se si vuole avere granularità degli update.
+
+==== Limitazioni operative da segnalare⚠️ ====
+
+===== Visibilità parziale degli aggiornamenti =====
+
+TRMM rileva solo alcuni aggiornamenti generici, tralasciando completamente quelli minori, OOB e facoltativi, anches se disponibili nella gui di Windows Update dai client.
+
+Come si può vedere qua sotto, l' update KB5078127 (1), pur essendo disponibile da Windows Update, non è mostrato nella lista delle patch applicabili (2)&nbsp;
+
+[[image:c7Uy6rO.png|970x539px]]
+
+===== Mancanza di feedback =====
+
+'''Run Update Scan non da un esito diretto o un feedback sulla scansione in corso, ne sul suo esito. Non c'è modo di sapere se la scansione ha funzionato o meno, finchè non viene effettivamente rilevata una patch.'''
+
+Anche dalla doc, non è ben chiaro come avvenga la raccolta delle patch da verificare, se passando per il client o direttamente interrogando l'API di Microsoft.
+
+L'immagine qua sotto illustra come non venga aggiornato il timestamp dell'ultima verifica effettuata dal client. Abbiamo quindi motivo di pensare che TRMM contatti l'API e confront la lista delle patch con quelle già installate.
+
+[[image:Xx91iq3.png|1084x548px]]
+
+[[image:tW0BAIU.png|740x353px]]<br>
+
+
+===== Versioning delle patch non interpretato =====
+
+TRMM non ha un modo di determinare se una patch è obsoleta o meno, rispetto a quelle che gia installate sulla macchina. Potrebbe infatti capitare che una patch venga installata, ma che TRMM proponga l'installazione di una versione più obsoleta. Windows dovrebbe comunque essere in grado di determinare se sono già state applicate patch più recenti e ignorare il tentativo di patch da parte di TRMM.
+
+Questo malfunzionamento è dovuto al fatto che TRMM controlla l'aggiormanto che sta applicando ma solo l'identificativo KB. Ciò ha causato un problema di retention, per il quale:
+#TRMM riceve una patch dall'API (in questo caso 815)
+#La versione diventa obsoleta con la release di una versione più nuova (851)
+#La path più nuova viene applicata, da TRMM o meno
+#Pur effettuando una scansione TRMM non ha modo di determinare l'ordine gerarchico delle versioni e propone l'installazione di 815 seppur 851 sia già stata applicata
+#TRMM pusha la patch ma Windows rifiuta l'installazione per quanto riconosce l'obsolescenza della patch
+#Nessun errore viene riportato, la patch scompare dall'elenco
+Siamo riusciti a replicare il bug con patch differenti.
+
+
+
+Qui si può vedere che, dopo aver interrogato l'API, risultano installabili entrambe versioni della patch KB2267602: la versione 1.443.871.0 e la versione precedente più obsoleta 1.443.868.0
+
+[[image:swXz5Mc.png|921x463px]]
+
+[[image:VO78n9E.png|919x462px]]
+
+
+Qui la versione più nuova 1.443.871.0 viene approvata e successivamente installata
+
+[[image:yeRykyY.png|598x303px]]
+
+
+In queste immagini possiamo quindi riscontrare che l'installazione dell a patch 1.443.871.0 è andata a buon fine, mentre 1.443.868.0 rimane in attesa
+
+[[image:GEubQzj.png|918x417px]]
+
+[[image:qVjY9yP.png|918x466px]]
+
+
+Successivamente avviene l'approvazione e installazione della patch obsoleta 1.443.868.0, come sipuò vedere dal pop-up verde non vengono segnalati conflitti
+
+[[image:ymLxBtB.png|611x331px]]
+
+[[image:MLzWLbz.png|980x541px]]
+
+
+Dopo qualche minuto possiamo vedere che non risulta alcuna traccia della patch 1.443.868.0, ma solo della versione più recente
+
+[[image:O1qw9lY.png|982x457px]]
+
+
+Qui possiamo riscontrare che la patch è aggiornata alla versione 1.443.871.0
+
+[[image:PZxCBSx.png|929x474px]]
+
+
+Per qualche motivo la GUI non viene aggiornata sul momento e la patch deve essere verificata proprio via shell. Potrebbe fixarsi con un riavvio.
+
+[[image:tBv53F3.png|1126x435px]]
+
+
+=== Software ===
+TRMM ci permette di visualizzare e operare sui software installati.
+
+[[image:mOz8sJy.png|883x436px]]
+
+L'installazione di software può avvenire tramite gui, ma c'è la possibilità di venire reindirizzati alla pagina di chocolatey relativa se si vuole eseguire un installazione tramite script
+
+L'installazione di un software verrà riportata nel menù delle pending actions, dove è possibile visualizzare anche le azioni completate
+
+[[image:eJ2r0p6.png|883x309px]]
+
+
+=== Scripts e Task ===
+
+TRMM offre la possibilità di incorporare script customizzabili a seconda delle nostra prefererenze. Alcuni di questi script sono gia inclusi nel pacchetto, altri devono essere importati dalla community.
+
+Gli scirpt possono essere usati in moteplici modi ma principalmente per creare delle '''Tasks''' associate o meno a delle policy che servono ad automatizzare questi script. Quando si crea una task per incorporare uno script, si deve scegliere lo script da eseguire ed inserirne parametri er valori quando richiesti. Non abbiamo ancora ben chiaro la sintassi richiesta dall'interfaccia in quanto i nostri tentativi fin ora sembrano fallire ad eseguiroe lo script testato.
+
+
+==== Testing dello script per l'installazione di KB individuali====
+
+Per testare lo scrpt abbiamo quindi proceduto alla creazione di una Task, non necessariamente associata ad una policy, e che non fosse automatizzata ma avviata manualmente per comodità Lo script in questione è <code>Windows Updates - Individual KB Approve and Install</code> per provare ad installare una KB specifica che risultava mancante dal menu delle Patch. siamo quindi presentati con questo pop-up, che ci richiede di omserire dei parametri con una sintassi <code>key=value</code> abbastanza generica e senza esempi Purtroppo, anche con l'aiuto di più una review da parte di AI del codece dello script, non riusciamo a far funzionare correttamenmte la Task, ricevendo costantemente un errore che fa pensare ad un errore nello script.
+
+[[image:VtYeChv.png|918x527px]]
+
+'''Sperimenteremo di più con script diversi per capire cosa non và in particolare''' Per ora siamo riusciti ad ottenere uin esito positivo solamente riducendoci a inserire le credenziali direttamente nello script, e tramite l'aiuto di AI ad aggiustarlo in modo che funzionasee con delle credenziali hardcoded nello script.
+
+Per quanto questo funzioni;'''non è assolutamente accettabile''', se non in pochi e isolati casi, in quanto al minimo cambiamento bidognerebbe clonare lo script per cambiarne i valori.
+
+===== Test effettuati usando la GUI =====
+
+In questa sezione riportiamo i test sull'inserimento dei parametri degli script tramite il pop up proposto da TRMM
+
+Purtroppo non vengono date indicazioni chiare sulla sintassi da usare durante l'inserimento dei parametri. C'è anche da speculare che ogni script è diverso, e il metodo nel quale i parametri sono presi in input può variare, ma in questa sezione ci dedicheremo allo script '''Windows Updates - Individual KB Approve and Install'''
+
+Lo script viene presentato con tre parametri di default:
+* -ApiKeyTactical &lbrace;&lbrace;global.ApiKeyTactical&rbrace;&rbrace;
+* -ApiUrlTactical &lbrace;&lbrace;global.ApiUrlTactical&rbrace;&rbrace;
+* -Kb [Microsoft Kb #]
+dei quali assumeremo per ora (Metodo 1 e 2) la correttezza 
+
+Per compilare lo script avremo quindi bisogno di inserire l' API Key, reperibile in&nbsp;<code>Setting &gt; Global Settings &gt; API KEYS;</code>
+
+Le uniche istruzioni che ci vengono fornite dalla casella di testo sono
+
+Avendo quindi istruzioni abbastanza limitate, abbiamo provato ad eseguire lo script in maniere diverse:
+
+'''Metodo 1:'''<pre>
+global.ApiKeyTactical=DEULX4K5O6AU5Z2YSLFNJHHAKKDNCVBC
+global.ApiUrlTactical=api.test-tacticalrmm-u22.netserv.it
+"KB2267602"
+</pre>
+
+che, senza successo, ci ha restituito l'errore<pre>
+Error invoking get all agents on Tactical RMM with error: Impossibile associare il parametro 'Uri'. Impossibile 
+convertire il valore "https://{global.ApiUrlTactical}/agents" nel tipo "System.Uri". Errore: "URI non valido: 
+impossibile analizzare il nome host."
+In C:\ProgramData\TacticalRMM\3574668827.ps1:52 car:5
++     throw "Error invoking get all agents on Tactical RMM with error:  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Error invoking ... il nome host.":String) [], RuntimeException
+    + FullyQualifiedErrorId : Error invoking get all agents on Tactical RMM with error: Impossibile associare il param 
+   etro 'Uri'. Impossibile convertire il valore "https://{global.ApiUrlTactical}/agents" nel tipo "System.Uri". Error  
+  e: "URI non valido: impossibile analizzare il nome host."
+</pre>
+
+'''Metodo 2:'''<pre>
+ApiKeyTactical=DEULX4K5O6AU5Z2YSLFNJHHAKKDNCVBC
+ApiUrlTactical=api.test-tacticalrmm-u22.netserv.it
+Kb="KB2267602"
+</pre>
+
+Che anche questo con successo ha restruito l'errore<pre>
+Error invoking get all agents on Tactical RMM with error: Impossibile associare il parametro 'Uri'. Impossibile 
+convertire il valore "https://{global.ApiUrlTactical}/agents" nel tipo "System.Uri". Errore: "URI non valido: 
+impossibile analizzare il nome host."
+In C:\ProgramData\TacticalRMM\1997894522.ps1:52 car:5
++     throw "Error invoking get all agents on Tactical RMM with error:  ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Error invoking ... il nome host.":String) [], RuntimeException
+    + FullyQualifiedErrorId : Error invoking get all agents on Tactical RMM with error: Impossibile associare il param 
+   etro 'Uri'. Impossibile convertire il valore "https://{global.ApiUrlTactical}/agents" nel tipo "System.Uri". Error  
+  e: "URI non valido: impossibile analizzare il nome host."
+</pre>
+
+Analizzando entrambi gli errori viene da pensare che non sia un errore di inserimento, bensi che lo script riceva le informazioni in modo diverso da quello che ci aspettavamo.
+Abbiamo quindi analizzato lo script dalla schermata di editor e deciso di cambiare approccio.
+
+'''Metodo 3:'''
+Rimosso il contenuto precompilato nella casella di testo riservata ai parametri, abbiamo quindi inserito<pre>
+-ApiKeyTactical DEULX4K5O6AU5Z2YSLFNJHHAKKDNCVBC
+-ApiUrlTactical api.test-tacticalrmm-u22.netserv.it
+-Kb 2267602
+</pre>
+
+Stavolta, l'esecuzione del codice, non ha riportato errori, bensi una schermata vuora con solo<pre>
+ Run Time: 2.0272749 seconds
+Return Code: 0
+</pre>
+
+Abbiamo poi potuto confermare che la patch non è stata applicata.
+
+Andando ad approfondire il funzionamento dello script nel limite dei commenti fatti dal creatore abbiamo aggiustato la sintassi dei parametri imitando il metodo di esecuzione via command line dello script <code>Win_KB_Approve_Install.ps1 -ApiKeyTactical 1234567 -ApiUrlTactical api.yourdomain.com  -Kbs "KB123456789"</code>
+
+'''Metodo 4''':
+Abbiamo quindi aggiustato i parametri a<pre>
+-ApiKeyTactical DEULX4K5O6AU5Z2YSLFNJHHAKKDNCVBC
+-ApiUrlTactical api.test-tacticalrmm-u22.netserv.it
+-Kbs "KB"
+</pre>
+
+e ottenuto un risultato positivo quale
+
+<pre> KB KB2267602 is available for installation on agent WRK0024
+Agent WRK0024 toggling approval of KB2267602
+Agent WRK0024 toggling installation of KB2267602
+</pre>
+
+'''Risultato:'''
+Per controllare la correttezza della versione installata abbiamo usato <code>(Get-MpComputerStatus).AntivirusSignatureVersion</code> con esito positivo.
+
+<span style="background-color: rgb(255, 255, 25);" >'''NOTARE BENE CHE''' l'installazione della patch è limitata dal Run Update Scan. L'installazione dell ultima versione della patch è sempre rispetto all'ultima patch conosciuta.</span>
+
+<div style="background:#fda; padding:0.75rem; margin-top:0.5rem; border-radius:6px;">
+
+=====Nota sul POC=====
+Le seguenti sezioni sono POC del nostro operato, scritte prima di trovare la soluzione '''Metodo 4'''.
+Sotto sono riportati i test effettuati
+</div>
+
+===== Testing dello script KB install con credenziali hard-coded su una KB riconosciuta =====
+
+Qui riportiamo la porva del funzionamento dello script usando il metodo di hard coding dei parametri
+
+Questa è la KB, conosciuto dall'RMM, che vogliamo andare ad installare tramite script
+
+[[image:fBtvTFc.png|940x402px]]
+
+
+Andiamo a modificare nello script il parametro delle KB da installare
+
+[[image:BN6vbXo.png|481x415px]]
+
+Non passiamo nessun parametro o valore dato che tutto ciò di cui lo script ha bisogno è gia inserito all interno
+
+[[image:f1OB2CR.png|872x485px]]
+
+Lo script viene eseguito con successo e ci restituisce un output apparentemente positivo (GIF)
+
+[[image:9I9j9IL.gif|1023x586px]]
+
+
+===== Testing dello script KB install con credenziali hard-coded su una KB riconosciuta =====
+
+Abbiamo provato a rifare lo stesso esperimento, proponendo all RMM una KB non rilevata (vedi https://ns-wiki.netserv.it/index.php/Ricerca_RMM#Visibilit%C3%A0_parziale_degli_aggiornamenti) per testare l'elasticità dello script
+
+Qui possiamo confermare che la KB che stiamo andando ad installare non è installata
+
+[[image:a0FtCOV.png|979x531px]]
+
+Possiamo vedere che la KB in questione non è riconosciuta in quanto OOB
+
+[[image:1KJOqRm.png|1141x384px]]
+
+Andiamo a cambare lo script inserendo la KB giusta
+
+[[image:0W0IZJB.png|576x307px]]
+
+Come prima, creiamo una task con lo script in questione
+
+[[image:VAMeEUI.png|1064x571px]]
+
+Possiamo constatare che l'output è chiaramente diverso, e non ci fornisce informazioni chiare sullo stato della KB
+
+[[image:9GdyvmY.gif|1195x589px]]
+
+Eseguendo un altra volta il comando di powershell per controllare la presenza o meno della patch, abbiamo nuovamente un riscontro negativo
+
+[[image:kFMz1y1.png|784x385px]]
+
+=== Next ===
+
+=== Operazioni in Bulk ===
+
+Nella sezione tool di TRMM troviamo strumenti molto utili, che servono per eseguire alcune delle features elencate inprecedenza ma su larga scala invece di client per client.
+
+I tool elencati sono:
+#Bulk Command, usato per eseguire lo stesso comando su più macchine
+#Bulk Script, che permette di eseguire lo stesso script, con gli stesi parametri, su più macchine
+#Bulk Patch Management, che permette di eseguire una scansione o installare le patch approvate su ogni dispositivo
+#Server maintenance, non ancora approfondita
+#Pulizia della Cache generica e non ben specificata
+#Recover Degli agent, che consiste nel riavvio degli agent ti Tactical e MeshCentral di ogni macchina
